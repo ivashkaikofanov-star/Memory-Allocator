@@ -21,7 +21,7 @@ typedef struct list {
 } list;
 
 double data_sort_key(const data *item);
-int data_parse(const char *line, data *out);
+int data_parse(const char *line, data *out, allocator_context context);
 void data_print(const data *item);
 void data_free(data *item, allocator_context context);
 int list_init(list *lst, allocator_context parent_context, size_t space_size, allocator_fit_mode mode);
