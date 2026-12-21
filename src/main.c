@@ -34,7 +34,6 @@ int main(int argc, char **argv) {
     allocator_block arr_block = NULL;
     char *str;
     int *arr;
-    int i;
     int count;
     int n;
     list lst;
@@ -42,7 +41,6 @@ int main(int argc, char **argv) {
     char line[512];
     char *p;
     data item;
-    allocator_context list_ctx;
     if (argc < 4) {
         printf("Usage: %s <space_size> <fit_mode> <file_path>\n", argv[0]);
         return 1;
@@ -86,8 +84,7 @@ int main(int argc, char **argv) {
         }
         n++;
     }
-    list_ctx = main_ctx;
-    if (list_init(&lst, list_ctx, space_size / 2, mode) != 0) {
+    if (list_init(&lst, main_ctx, space_size / 2, mode) != 0) {
         printf("list_init failed\n");
         allocator_free(main_ctx, &arr_block);
         allocator_free(main_ctx, &str_block);
@@ -123,8 +120,10 @@ int main(int argc, char **argv) {
     fclose(file);
     printf("List:\n");
     list_print(&lst);
-    printf("Dump:\n");
+    printf("Dump (main manager):\n");
     allocator_dump(main_ctx, dump_callback);
+    printf("Dump (list manager):\n");
+    allocator_dump(lst.context, dump_callback);
     list_free(&lst);
     allocator_free(main_ctx, &arr_block);
     allocator_free(main_ctx, &str_block);

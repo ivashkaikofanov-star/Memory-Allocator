@@ -63,7 +63,7 @@ int main(void) {
                 printf("Usage: init <size> <first|best|worst>\n");
                 continue;
             }
-            size = (size_t)strtoull(arg1, NULL, 10);
+            size = (size_t)strtoull(arg1, NULL, 10); //Парсит аргумент <size> как десятичное число и приводит к size_t
             if (strcmp(arg2, "first") == 0) {
                 mode = ALLOCATOR_FIT_MODE_FIRST;
             } else if (strcmp(arg2, "best") == 0) {
